@@ -1,0 +1,6 @@
+# 추론(inference.py)에 필요한 패키지. Python 3.12~3.13에서 확인.
+torch==2.15.0
+numpy==2.5.5
+soundfile==0.14.0
+# 점수 확인(check_output.py)에는 pesq도 필요하다: pip install pesq==0.0.4
+# (빌드 오류가 나면 pip install pesq==0.0.4 --no-build-isolation)
