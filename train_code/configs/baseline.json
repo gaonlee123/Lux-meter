@@ -1,0 +1,11 @@
+{
+  "_comment": "배포 예제 baseline 재현: 원래 쌍(동적 혼합 없음), log 크기 L1, Adam 1e-3, 검증 PESQ 기준 ReduceLROnPlateau, 조기 종료 patience 20",
+  "model": "mask_cnn",
+  "model_config": {"n_fft": 512, "hop": 128, "hidden_channels": [64, 64], "kernel_sizes": [5, 3, 1]},
+  "data": {"remix_prob": 0.0},
+  "loss": {"log_mag_l1": 1.0},
+  "optim": {"name": "adam", "lr": 0.001, "betas": [0.9, 0.999], "scheduler": "plateau",
+            "plateau_factor": 0.5, "plateau_patience": 5, "min_lr": 1e-05},
+  "train": {"seed": 42, "batch_size": 16, "max_epochs": 200, "min_epochs": 30, "patience": 20,
+            "min_delta": 0.001, "val_every": 1, "amp": false}
+}

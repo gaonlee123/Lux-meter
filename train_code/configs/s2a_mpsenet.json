@@ -1,0 +1,12 @@
+{
+  "_comment": "S2-A (연구계획 Stage 2): MP-SENet 공식 설정(Lu et al. 2023)을 따르되 시간·주파수 축은 의도대로 계산 + 동적 혼합. Colab T4·AMP용. epoch = 2초 구간 2,592개 (학습 파일 2바퀴, 648 step). 학습률은 epoch마다 ×0.99 (200 epoch 뒤 약 6.7e-5)",
+  "model": "mp_senet",
+  "model_config": {"n_fft": 400, "hop": 100, "win": 400, "compress": 0.3, "channels": 64, "num_blocks": 4,
+                   "n_heads": 4, "beta": 2.0, "axis_layout": "intended"},
+  "data": {"segment": 32000, "remix_prob": 1.0, "snr": "original", "epoch_size": 2592},
+  "loss": {"mag": 0.9, "pha": 0.3, "com": 0.2, "con": 0.2, "time": 0.2, "metric": 0.05, "compress": 0.3},
+  "optim": {"name": "adamw", "lr": 0.0005, "betas": [0.8, 0.99], "weight_decay": 0.01,
+            "scheduler": "exponential", "gamma": 0.99},
+  "train": {"seed": 42, "batch_size": 4, "max_epochs": 200, "val_every": 1, "val_batch": 4,
+            "ema_decay": 0.999, "amp": true}
+}

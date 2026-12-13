@@ -1,0 +1,20 @@
+{
+  "description": "고정 청취 세트 (연구계획 0-4). evaluate.py --listen이 이 파일들의 noisy/enhanced/clean WAV와 스펙트로그램을 저장한다. 모델을 바꿔도 같은 파일로 비교한다.",
+  "rule": "검증셋에서 (잡음 종류, 입력 SNR) 6개 조건마다 하나씩: 아직 고르지 않은 화자 우선, 그다음 SNR이 가장 가까운 파일, 그다음 segment_id 순",
+  "segment_ids": [
+    "speaker016_utt01_seg0018",
+    "speaker007_utt01_seg0008",
+    "speaker015_utt01_seg0011",
+    "speaker037_utt02_seg0007",
+    "speaker040_utt01_seg0010",
+    "speaker007_utt02_seg0005"
+  ],
+  "items": [
+    {"segment_id": "speaker016_utt01_seg0018", "noise_category": "broadband_noise", "noise_code": "pink", "target_snr_db": 0, "why": "정상(stationary) 광대역 잡음, 최저 SNR"},
+    {"segment_id": "speaker007_utt01_seg0008", "noise_category": "aircraft_cockpit", "noise_code": "f16", "target_snr_db": 5, "why": "NOISEX 항공기 잡음"},
+    {"segment_id": "speaker015_utt01_seg0011", "noise_category": "vehicle_interior", "noise_code": "volvo", "target_snr_db": 5, "why": "baseline이 악화된 저주파 차량 잡음"},
+    {"segment_id": "speaker037_utt02_seg0007", "noise_category": "door_moving", "noise_code": "N098", "target_snr_db": 15, "why": "순간(impulsive) 잡음, baseline 약점"},
+    {"segment_id": "speaker040_utt01_seg0010", "noise_category": "alarm_siren", "noise_code": "N031", "target_snr_db": 10, "why": "baseline 개선이 큰 잡음"},
+    {"segment_id": "speaker007_utt02_seg0005", "noise_category": "machine", "noise_code": "N025", "target_snr_db": 15, "why": "가장 흔한 잡음, 높은 SNR"}
+  ]
+}

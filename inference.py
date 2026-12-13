@@ -3,7 +3,7 @@
     python inference.py                                   # 기본: input -> output
     python inference.py --input <폴더> --output <폴더>
 
-모델: MP-SENet (DNS 사전학습 가중치, weights/mpsenet_dns.pt). 추론 중 네트워크 접근 없음.
+모델: MP-SENet (DNS 사전학습 가중치를 배포 train으로 미세조정 후 S6 추가 잡음 학습, weights/mpsenet_ft.pt). 후처리 PCS γ 1.3 기본 적용 (--pcs-gamma 1.0으로 끔). 추론 중 네트워크 접근 없음.
 기본 경로는 모두 이 파일이 있는 폴더 기준이다 (절대 경로 없음).
 """
 import argparse
@@ -18,6 +18,7 @@ import torch
 REPO = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO))
 from mpsenet.model import MPNet  # noqa: E402
+from mpsenet.pcs import pcs  # noqa: E402
 from mpsenet.stft import mag_pha_istft, mag_pha_stft  # noqa: E402
 
 SR = 16000
@@ -35,7 +36,7 @@ def load_model(weights: Path, config: Path, device):
     h = AttrDict(json.loads(config.read_text()))
     model = MPNet(h).to(device)
     state = torch.load(weights, map_location=device)
-    model.load_state_dict(state["generator"] if "generator" in state else state)
+    model.load_state_dict(state.get("generator", state.get("state_dict", state)))
     return model.eval(), h
 
 
@@ -82,9 +83,10 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--input", type=Path, default=REPO / "input")
     p.add_argument("--output", type=Path, default=REPO / "output")
-    p.add_argument("--weights", type=Path, default=REPO / "weights" / "mpsenet_dns.pt")
+    p.add_argument("--weights", type=Path, default=REPO / "weights" / "mpsenet_ft.pt")
     p.add_argument("--config", type=Path, default=REPO / "weights" / "mpsenet_config.json")
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    p.add_argument("--pcs-gamma", type=float, default=1.3, help="PCS 후처리 세기 (1.0이면 끔, 기본 1.3: 외부 잡음 평가셋·Validation PESQ 최고)")
     a = p.parse_args(argv)
 
     files = sorted(f for f in a.input.iterdir() if f.is_file() and f.suffix.lower() == ".wav")
@@ -103,6 +105,8 @@ def main(argv=None):
             raise SystemExit(f"{f.name}: {sr} Hz (16 kHz만 지원)")
         wave = wave.mean(axis=1)  # 모노가 아니면 평균해 모노로
         est = denoise(model, h, wave, device)
+        if a.pcs_gamma != 1.0:
+            est = pcs(est, a.pcs_gamma)
         assert len(est) == len(wave), f"{f.name}: 길이 불일치"
         sf.write(str(a.output / f.name), np.clip(est, -1.0, 32767 / 32768), SR, subtype="PCM_16")
         if i % 20 == 0 or i == len(files):

@@ -1,0 +1,10 @@
+{
+  "_comment": "동작 확인용 (연구계획 0-5, 0-6). 동적 혼합·음량·속도 증강, MP-SENet식 손실, PESQ 판별기, EMA, AMP 경로를 한 번에 돌려 본다. 점수 비교용이 아니다.",
+  "model": "mask_cnn",
+  "model_config": {"n_fft": 512, "hop": 128, "hidden_channels": [64, 64], "kernel_sizes": [5, 3, 1]},
+  "data": {"segment": 32000, "remix_prob": 1.0, "snr": "original", "gain_db": [-6, 6],
+           "speed": [0.9, 1.1], "noise_balance": 0.5},
+  "loss": {"mag": 0.9, "pha": 0.3, "com": 0.2, "con": 0.2, "time": 0.2, "metric": 0.05, "compress": 0.3},
+  "optim": {"name": "adamw", "lr": 0.0005, "betas": [0.8, 0.99], "scheduler": "exponential", "gamma": 0.99},
+  "train": {"seed": 42, "batch_size": 8, "max_epochs": 3, "val_every": 1, "ema_decay": 0.999, "amp": true}
+}

@@ -1,0 +1,11 @@
+{
+  "_comment": "MP-SENet 코드 경로 동작 확인용 축소판 (로컬 CPU, 채널 16·TS 블록 1개·1초 구간). 점수 비교용이 아니다.",
+  "model": "mp_senet",
+  "model_config": {"channels": 16, "num_blocks": 1, "n_heads": 4},
+  "data": {"segment": 16000, "remix_prob": 1.0, "snr": "original"},
+  "loss": {"mag": 0.9, "pha": 0.3, "com": 0.2, "con": 0.2, "time": 0.2, "metric": 0.05, "compress": 0.3},
+  "optim": {"name": "adamw", "lr": 0.0005, "betas": [0.8, 0.99], "weight_decay": 0.01,
+            "scheduler": "exponential", "gamma": 0.99},
+  "train": {"seed": 42, "batch_size": 4, "max_epochs": 2, "val_every": 1, "val_batch": 8,
+            "ema_decay": 0.999, "amp": true}
+}

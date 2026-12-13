@@ -1,0 +1,13 @@
+{
+  "_comment": "S4-A: 공식 MP-SENet DNS 가중치(--init weights/mpsenet_dns.pt)를 배포 train으로 미세조정. 공식 가중치와 같은 계산을 위해 axis_layout official, 검증은 제출 추론과 같은 batch 1. 잡음 8종을 학습에서 빼고 검증에서 '안 본 잡음' 점수를 따로 본다(시험셋의 처음 보는 잡음 대비). 학습률은 처음 학습(5e-4)의 1/5, epoch마다 ×0.95",
+  "model": "mp_senet",
+  "model_config": {"n_fft": 400, "hop": 100, "win": 400, "compress": 0.3, "channels": 64, "num_blocks": 4,
+                   "n_heads": 4, "beta": 2.0, "axis_layout": "official"},
+  "data": {"segment": 32000, "remix_prob": 1.0, "snr": "original", "epoch_size": 2592,
+           "exclude_noise_codes": ["destroyerengine", "volvo", "leopard", "N071", "N036", "N025", "N020", "N033"]},
+  "loss": {"mag": 0.9, "pha": 0.3, "com": 0.2, "con": 0.2, "time": 0.2, "metric": 0.05, "compress": 0.3},
+  "optim": {"name": "adamw", "lr": 0.0001, "betas": [0.8, 0.99], "weight_decay": 0.01,
+            "scheduler": "exponential", "gamma": 0.95},
+  "train": {"seed": 42, "batch_size": 4, "max_epochs": 30, "val_every": 1, "val_batch": 1,
+            "ema_decay": 0.999, "amp": true}
+}

@@ -1,0 +1,54 @@
+{
+ "_comment": "S6: S4-A best.pt(미세조정 가중치)에서 NOISEX-92·ESC-50 외부 잡음(40%)과 PESQ 손실(0.05)을 더해 미세조정. 배포 잡음 전부 사용. colab/s6_ext_noise.ipynb 4번째 셀이 만든 설정과 같다",
+ "model": "mp_senet",
+ "model_config": {
+  "n_fft": 400,
+  "hop": 100,
+  "win": 400,
+  "compress": 0.3,
+  "channels": 64,
+  "num_blocks": 4,
+  "n_heads": 4,
+  "beta": 2.0,
+  "axis_layout": "official"
+ },
+ "data": {
+  "segment": 32000,
+  "remix_prob": 1.0,
+  "snr": "original",
+  "epoch_size": 2592,
+  "exclude_noise_codes": [],
+  "extra_noise_path": "noise_clips.npz",
+  "extra_noise_prob": 0.4
+ },
+ "loss": {
+  "mag": 0.9,
+  "pha": 0.3,
+  "com": 0.2,
+  "con": 0.2,
+  "time": 0.2,
+  "metric": 0.05,
+  "compress": 0.3,
+  "pesq": 0.05
+ },
+ "optim": {
+  "name": "adamw",
+  "lr": 5e-05,
+  "betas": [
+   0.8,
+   0.99
+  ],
+  "weight_decay": 0.01,
+  "scheduler": "exponential",
+  "gamma": 0.95
+ },
+ "train": {
+  "seed": 42,
+  "batch_size": 4,
+  "max_epochs": 40,
+  "val_every": 1,
+  "val_batch": 1,
+  "ema_decay": 0.999,
+  "amp": true
+ }
+}
